@@ -1,111 +1,97 @@
+const Note = require("../models/Note");
 
-let notes = [
-    {
-        id: 1,
-        title: "Build an AI-Powered Recipe Finder",
-        content: "Create an application that suggests recipes based on available ingredients and generates personalized meal recommendations.",
-        category: "Projects"
-    },
-    {
-        id: 2,
-        title: "Digital Detox Challenge",
-        content: "Avoid unnecessary social media usage for 7 days, disable unwanted notifications, and spend more time on productive activities.",
-        category: "Lifestyle"
-    },
-    {
-        id: 3,
-        title: "Organize a Tech Workshop",
-        content: "Prepare a beginner-friendly workshop covering GitHub basics, API development, and practical web development exercises.",
-        category: "Events"
-    },
-    {
-        id: 4,
-        title: "Explore Cloud Computing",
-        content: "Learn about AWS Lambda, serverless architecture, cloud storage, and deploying applications using cloud services.",
-        category: "Learning"
-    },
-    {
-        id: 5,
-        title: "Create a Personal Reading Journal",
-        content: "Maintain a digital journal to record completed books, memorable quotes, personal reviews, and monthly reading goals.",
-        category: "Personal"
-    },
-    {
-        id: 6,
-        title: "Plan a Sustainable Workspace",
-        content: "Organize the desk, reduce paper usage, manage electronic waste, and create an energy-efficient workspace.",
-        category: "Lifestyle"
-    },
-    {
-        id: 7,
-        title: "Prepare for a Developer Interview",
-        content: "Practice JavaScript fundamentals, Node.js concepts, REST API questions, problem-solving exercises, and project explanations.",
-        category: "Career"
-    },
-    {
-        id: 8,
-        title: "Launch a Community Skill Exchange",
-        content: "Develop a platform where people can teach skills they know and learn new skills from others through peer-to-peer sessions.",
-        category: "Ideas"
+const handleError = (res, error) => {
+    console.error(error);
+
+    if (error.name === "ValidationError" || error.name === "CastError") {
+        return res.status(400).json({ message: error.message });
     }
-];
 
-const getAllNotes=(req,res)=>{
-    res.status(200).json(notes);
-}
+    return res.status(500).json({ message: "Internal server error" });
+};
 
-const getNoteById=(req,res)=>{
-    const id=parseInt(req.params.id);
-    const note=notes.find(n=>n.id===id);
-    if(!note){
-        res.status(404).json({message:"Note not found"});
-    }else{
-        res.status(200).json(note);
+const getAllNotes = async (req, res) => {
+    try {
+        const category = req.query.category;
+        if (category !== undefined && typeof category !== "string") {
+            return res.status(400).json({ message: "Category must be a single value" });
+        }
+        const filter = category === undefined ? {} : { category };
+        const notes = await Note.find(filter);
+        return res.status(200).json(notes);
+    } catch (error) {
+        return handleError(res, error);
     }
-}
+};
 
-const createNote=(req,res)=>{
-    const{title,content,category }=req.body;
-    const newNote={
-        id:Date.now(),
-        title,
-        content,
-        category 
-    };
-    notes.push(newNote);
-    res.status(201).json(newNote);
-}
-
-const updateNote=(req,res)=>{
-    const id=parseInt(req.params.id);
-    const note=notes.find(n=>n.id===id);
-    if(!note){
-        res.status(404).json({message:"Note not found"});
-    } else {
-        const {title, content,category } = req.body;
-        note.title = title;
-        note.content = content;
-        note.category = category ;
-        res.status(200).json(note);
+const getNoteById = async (req, res) => {
+    try {
+        const note = await Note.findById(req.params.id);
+        if (!note) {
+            return res.status(404).json({ message: "Note not found" });
+        }
+        return res.status(200).json(note);
+    } catch (error) {
+        return handleError(res, error);
     }
-}
+};
 
-const deleteNote=(req,res)=>{
-    const id=parseInt(req.params.id);
-    const noteIndex = notes.findIndex((note) => note.id === id);
-    if(noteIndex === -1){
-        res.status(404).json({message:"note not found"});
-
-    }else{
-        notes.splice(noteIndex,1);
-        res.status(200).json({message:"note deleted succesfully"});
+const createNote = async (req, res) => {
+    const { title, content, category } = req.body || {};
+    if (typeof title !== "string" || !title.trim() || typeof content !== "string" || !content.trim()) {
+        return res.status(400).json({ message: "Title and content are required" });
     }
-}
+
+    try {
+        const note = new Note({ title, content, category });
+        await note.save();
+        return res.status(201).json(note);
+    } catch (error) {
+        return handleError(res, error);
+    }
+};
+
+const updateNote = async (req, res) => {
+    const { title, content, category } = req.body || {};
+    if (typeof title !== "string" || !title.trim() || typeof content !== "string" || !content.trim()) {
+        return res.status(400).json({ message: "Title and content are required" });
+    }
+
+    const update = { title, content };
+    if (category !== undefined) {
+        update.category = category;
+    }
+
+    try {
+        const note = await Note.findByIdAndUpdate(req.params.id, update, {
+            new: true,
+            runValidators: true
+        });
+        if (!note) {
+            return res.status(404).json({ message: "Note not found" });
+        }
+        return res.status(200).json(note);
+    } catch (error) {
+        return handleError(res, error);
+    }
+};
+
+const deleteNote = async (req, res) => {
+    try {
+        const note = await Note.findByIdAndDelete(req.params.id);
+        if (!note) {
+            return res.status(404).json({ message: "Note not found" });
+        }
+        return res.status(200).json({ message: "Note deleted successfully" });
+    } catch (error) {
+        return handleError(res, error);
+    }
+};
 
 module.exports = {
-getAllNotes,
-getNoteById,
-createNote,
-updateNote,
-deleteNote
+    getAllNotes,
+    getNoteById,
+    createNote,
+    updateNote,
+    deleteNote
 };
