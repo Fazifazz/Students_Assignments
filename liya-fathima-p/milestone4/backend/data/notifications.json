@@ -62,5 +62,37 @@
     "complaintId": "CMP-1794595105162-1e467d",
     "isRead": false,
     "createdAt": "2026-11-13T18:40:31.153Z"
+  },
+  {
+    "id": "NOT-1794733861103-142c25",
+    "userId": "USER-1794733797675-d85773",
+    "message": "Your complaint \"projector is not working\" has been submitted",
+    "complaintId": "CMP-1794733861091-85965d",
+    "isRead": false,
+    "createdAt": "2026-11-15T09:11:01.104Z"
+  },
+  {
+    "id": "NOT-1794734279888-b076db",
+    "userId": "USER-1794734204368-4d850d",
+    "message": "Your complaint \"projector is not working\" has been submitted",
+    "complaintId": "CMP-1794734279874-202b51",
+    "isRead": false,
+    "createdAt": "2026-11-15T09:17:59.888Z"
+  },
+  {
+    "id": "NOT-1794734552766-7b851c",
+    "userId": "USER-1794734204368-4d850d",
+    "message": "Your complaint \"projector is not working\" is now In Progress",
+    "complaintId": "CMP-1794734279874-202b51",
+    "isRead": false,
+    "createdAt": "2026-11-15T09:22:32.779Z"
+  },
+  {
+    "id": "NOT-1794734720495-760fa5",
+    "userId": "USER-1794734204368-4d850d",
+    "message": "Your complaint \"projector is not working\" is now Rejected",
+    "complaintId": "CMP-1794734279874-202b51",
+    "isRead": false,
+    "createdAt": "2026-11-15T09:25:20.495Z"
   }
 ]
