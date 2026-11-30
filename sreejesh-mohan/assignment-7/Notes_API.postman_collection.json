@@ -1,0 +1,163 @@
+{
+	"info": {
+		"_postman_id": "d2e8b19c-5b6f-4d8c-9a13-09f4c850a8c2",
+		"name": "Notes REST API - Assignment 7 (MongoDB + Mongoose)",
+		"description": "Postman collection for Notes REST API connected to MongoDB using Mongoose.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. GET All Notes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/notes",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1b. GET Notes by Category",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/notes?category=Work",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes"],
+					"query": [
+						{
+							"key": "category",
+							"value": "Work"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. GET Note by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/notes/{{noteId}}",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes", "{{noteId}}"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2b. GET Note by ID (404 Not Found)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/notes/000000000000000000000000",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes", "000000000000000000000000"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. POST Create Note",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Database Integration with MongoDB\",\n  \"content\": \"Connect Express app to MongoDB and use Mongoose models.\",\n  \"category\": \"Work\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/notes",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3b. POST Create Note (400 Validation Error)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"category\": \"General\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/notes",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. PUT Update Note",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Database Integration with MongoDB (Updated)\",\n  \"content\": \"Verified update validation and persistence.\",\n  \"category\": \"Ideas\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/notes/{{noteId}}",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes", "{{noteId}}"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5. DELETE Note",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/notes/{{noteId}}",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["api", "notes", "{{noteId}}"]
+				}
+			},
+			"response": []
+		}
+	]
+}
