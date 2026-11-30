@@ -25,5 +25,23 @@
     "role": "user",
     "isActive": true,
     "createdAt": "2026-11-13T18:37:02.318Z"
+  },
+  {
+    "id": "USER-1794733797675-d85773",
+    "name": "liyas",
+    "email": "liyas@gmail.com",
+    "password": "$2b$10$FxSlZHJEzzvtF/D3Lz9fTOr/5hjnzSzDFO25Bjz8YU/nMXmmJY71m",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-11-15T09:09:57.798Z"
+  },
+  {
+    "id": "USER-1794734204368-4d850d",
+    "name": "priya",
+    "email": "priya@gmail.com",
+    "password": "$2b$10$fN3/3kiT/5yiTJ7oIZiu5.BnuSBJPRhragOPQFkO/19rcj0zp6vUy",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-11-15T09:16:44.466Z"
   }
 ]

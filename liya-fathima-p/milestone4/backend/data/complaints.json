@@ -103,5 +103,67 @@
     ],
     "createdAt": "2026-11-13T18:38:25.163Z",
     "updatedAt": "2026-11-13T18:40:31.149Z"
+  },
+  {
+    "id": "CMP-1794733861091-85965d",
+    "userId": "USER-1794733797675-d85773",
+    "title": "projector is not working",
+    "category": "Maintenance",
+    "description": "projector in our class not working",
+    "location": "cse classroom 302",
+    "priority": "High",
+    "contact": "",
+    "status": "Pending",
+    "departmentId": null,
+    "adminResponse": "",
+    "attachments": [],
+    "comments": [],
+    "history": [
+      {
+        "status": "Pending",
+        "note": "Complaint submitted",
+        "date": "2026-11-15T09:11:01.092Z"
+      }
+    ],
+    "createdAt": "2026-11-15T09:11:01.092Z",
+    "updatedAt": "2026-11-15T09:11:01.092Z"
+  },
+  {
+    "id": "CMP-1794734279874-202b51",
+    "userId": "USER-1794734204368-4d850d",
+    "title": "projector is not working",
+    "category": "Maintenance",
+    "description": "projector in our class is not working",
+    "location": "CSE class 302",
+    "priority": "High",
+    "contact": "",
+    "status": "Rejected",
+    "departmentId": null,
+    "adminResponse": "",
+    "attachments": [],
+    "comments": [],
+    "history": [
+      {
+        "status": "Pending",
+        "note": "Complaint submitted",
+        "date": "2026-11-15T09:17:59.876Z"
+      },
+      {
+        "status": "In Progress",
+        "note": "Status changed from Pending to In Progress",
+        "date": "2026-11-15T09:22:32.738Z",
+        "userId": "ADMIN001",
+        "role": "admin"
+      },
+      {
+        "status": "Rejected",
+        "note": "Status changed from In Progress to Rejected",
+        "date": "2026-11-15T09:25:20.487Z",
+        "userId": "ADMIN001",
+        "role": "admin"
+      }
+    ],
+    "createdAt": "2026-11-15T09:17:59.876Z",
+    "updatedAt": "2026-11-15T09:25:20.487Z"
   }
 ]
