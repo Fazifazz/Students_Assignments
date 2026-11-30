@@ -1,0 +1,61 @@
+### 1. GET All Notes
+GET http://localhost:3000/api/notes
+
+###
+
+### 1b. GET Notes Filtered by Category (?category=Work)
+GET http://localhost:3000/api/notes?category=Work
+
+###
+
+### 2. GET Note by ID (replace with a real _id from GET /api/notes)
+GET http://localhost:3000/api/notes/REPLACE_WITH_NOTE_ID
+
+###
+
+### 2b. GET Note by ID (404 Not Found with valid ObjectId)
+GET http://localhost:3000/api/notes/000000000000000000000000
+
+###
+
+### 2c. GET Note by ID (400 Invalid ObjectId)
+GET http://localhost:3000/api/notes/999
+
+###
+
+### 3. POST Create a Note
+POST http://localhost:3000/api/notes
+Content-Type: application/json
+
+{
+  "title": "MongoDB & Mongoose Integration",
+  "content": "Persist notes data in MongoDB using Mongoose models.",
+  "category": "Work"
+}
+
+###
+
+### 3b. POST Create a Note (400 Validation Error - missing title/content)
+POST http://localhost:3000/api/notes
+Content-Type: application/json
+
+{
+  "category": "InvalidCategory"
+}
+
+###
+
+### 4. PUT Update Note (replace with a real _id)
+PUT http://localhost:3000/api/notes/REPLACE_WITH_NOTE_ID
+Content-Type: application/json
+
+{
+  "title": "MongoDB & Mongoose Integration (Updated)",
+  "content": "Verified update validation and persistence across server restarts.",
+  "category": "Ideas"
+}
+
+###
+
+### 5. DELETE Note (replace with a real _id)
+DELETE http://localhost:3000/api/notes/REPLACE_WITH_NOTE_ID
