@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Together — Shared Shopping List</title>
+  <style>
+    :root {
+      --bg-page: #09090b;
+      --bg-card: #131317;
+      --bg-muted: #1b1b21;
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --text-purchased: #6b7280;
+      --accent-primary: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.15);
+      --accent-border: rgba(249, 115, 22, 0.38);
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-text: #f87171;
+      --red-border: rgba(239, 68, 68, 0.35);
+      --border-light: #27272f;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 10px 30px rgba(249, 115, 22, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(circle at 50% 0%,
+          rgba(249, 115, 22, 0.18) 0%,
+          rgba(234, 88, 12, 0.06) 35%,
+          transparent 68%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Welcome / Join Screen */
+    .welcome-wrapper {
+      max-width: 460px;
+      margin: 48px auto 0;
+    }
+
+    .welcome-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+
+    .welcome-card .brand-icon {
+      margin: 0 auto 16px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+    }
+
+    .welcome-card h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .welcome-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+
+    .join-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    /* Header */
+    .header-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .brand h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .member-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+
+    .connection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-muted);
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .connection-badge.connected {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      border-color: var(--accent-border);
+    }
+
+    .connection-badge.disconnected {
+      background-color: var(--red-soft);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .summary-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .summary-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+
+    .summary-card.highlight .summary-value {
+      color: var(--accent-primary);
+    }
+
+    /* Add Item Section */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .item-input {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #1a1a20;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .item-input:focus {
+      background-color: #1f1f26;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+    }
+
+    .add-btn {
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28);
+      transition: filter 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .add-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.38);
+    }
+
+    .add-btn:active {
+      transform: scale(0.98);
+    }
+
+    .validation-message {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--red-text);
+      background-color: var(--red-soft);
+      border: 1px solid var(--red-border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .validation-message.visible {
+      display: block;
+    }
+
+    /* Grocery List */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .list-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .list-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .grocery-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grocery-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: #1a1a20;
+      border: 1px solid var(--border-light);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .grocery-item:hover {
+      background-color: #202028;
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .grocery-item.purchased {
+      background-color: var(--bg-muted);
+      border-color: transparent;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .item-checkbox {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-main);
+      word-break: break-word;
+      transition: color 0.18s ease;
+    }
+
+    .grocery-item.purchased .item-name {
+      text-decoration: line-through;
+      color: var(--text-purchased);
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .purchased-by {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .delete-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background-color: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .delete-btn:hover {
+      background-color: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments for tablet and mobile */
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 36px;
+      }
+
+      .header-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+
+      .welcome-wrapper {
+        margin-top: 20px;
+      }
+
+      .welcome-card {
+        padding: 24px 18px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .add-form {
+        flex-direction: column;
+      }
+
+      .add-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Welcome / Join Screen -->
+  <section id="welcomeScreen" class="welcome-wrapper" aria-label="Join shopping list">
+    <div class="welcome-card">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10h14l-1.5 9h-11z" />
+          <path d="M8 10l4-6 4 6" />
+          <path d="M10 14v2" />
+          <path d="M14 14v2" />
+        </svg>
+      </div>
+      <h1>Grocery Together</h1>
+      <p>Enter your name to join the shared shopping list and track who adds or picks up items.</p>
+
+      <form id="joinForm" class="join-form" novalidate>
+        <input id="memberNameInput" class="item-input" type="text" placeholder="Enter your name" maxlength="40"
+          autocomplete="name" aria-label="Your name" />
+        <button type="submit" class="add-btn">Join Shopping List</button>
+      </form>
+      <div id="joinValidationMessage" class="validation-message" role="alert"></div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard (visible after joining) -->
+  <main id="appDashboard" class="container hidden">
+    <!-- 1. Header -->
+    <header class="header-card">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Small grocery basket SVG icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10h14l-1.5 9h-11z" />
+            <path d="M8 10l4-6 4 6" />
+            <path d="M10 14v2" />
+            <path d="M14 14v2" />
+          </svg>
+        </div>
+        <div>
+          <h1>Grocery Together</h1>
+          <p>Your shared shopping list, updated live.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="memberBadge" class="member-badge" aria-label="Current member">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="memberNameText"></span>
+        </div>
+
+        <div id="connectionBadge" class="connection-badge disconnected" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connectionText">Disconnected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Summary Section -->
+    <section class="summary-grid" aria-label="List summary">
+      <div class="summary-card">
+        <div class="summary-label">Total Items</div>
+        <div id="totalCount" class="summary-value">0</div>
+      </div>
+      <div class="summary-card highlight">
+        <div class="summary-label">Purchased</div>
+        <div id="purchasedCount" class="summary-value">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Remaining</div>
+        <div id="remainingCount" class="summary-value">0</div>
+      </div>
+    </section>
+
+    <!-- 3. Add Item Section -->
+    <section class="card" aria-label="Add grocery item">
+      <form id="addItemForm" class="add-form" novalidate>
+        <input id="itemInput" class="item-input" type="text" placeholder="What do you need to buy?" maxlength="100"
+          autocomplete="off" aria-label="Grocery item name" />
+        <button type="submit" class="add-btn">Add Item</button>
+      </form>
+      <div id="validationMessage" class="validation-message" role="alert"></div>
+    </section>
+
+    <!-- 4. Grocery List Section -->
+    <section class="card" aria-label="Grocery list">
+      <div class="list-header">
+        <h2 class="list-title">Shopping List</h2>
+        <span class="list-hint">Check off items as you shop</span>
+      </div>
+
+      <ul id="groceryList" class="grocery-list"></ul>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10h14l-1.5 9h-11z" />
+            <path d="M8 10l4-6 4 6" />
+          </svg>
+        </div>
+        <h3>Your grocery basket is empty</h3>
+        <p>Add your first item above to start sharing with everyone.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Load Socket.IO client library served by the Node.js backend -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    // Guard against opening index.html directly via file:// instead of http://localhost:3000
+    const socket = typeof io !== "undefined" ? io() : null;
+
+    // Track the current member's name for this tab
+    let joinedMemberName = null;
+
+    // Cache DOM elements
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const joinForm = document.getElementById("joinForm");
+    const memberNameInput = document.getElementById("memberNameInput");
+    const joinValidationMessage = document.getElementById("joinValidationMessage");
+    const appDashboard = document.getElementById("appDashboard");
+    const memberNameText = document.getElementById("memberNameText");
+    const connectionBadge = document.getElementById("connectionBadge");
+    const connectionText = document.getElementById("connectionText");
+    const totalCountEl = document.getElementById("totalCount");
+    const purchasedCountEl = document.getElementById("purchasedCount");
+    const remainingCountEl = document.getElementById("remainingCount");
+    const addItemForm = document.getElementById("addItemForm");
+    const itemInput = document.getElementById("itemInput");
+    const validationMessage = document.getElementById("validationMessage");
+    const groceryListEl = document.getElementById("groceryList");
+    const emptyStateEl = document.getElementById("emptyState");
+
+    /**
+     * Show or clear an inline validation message on a given banner element.
+     */
+    function setBannerMessage(element, message) {
+      if (message) {
+        element.textContent = message;
+        element.classList.add("visible");
+      } else {
+        element.textContent = "";
+        element.classList.remove("visible");
+      }
+    }
+
+    /**
+     * Show or clear the inline validation message below the item input.
+     */
+    function setValidationMessage(message) {
+      setBannerMessage(validationMessage, message);
+    }
+
+    /**
+     * Update the live connection status badge in the header.
+     */
+    function updateConnectionStatus(isConnected) {
+      connectionBadge.classList.toggle("connected", isConnected);
+      connectionBadge.classList.toggle("disconnected", !isConnected);
+      connectionText.textContent = isConnected ? "Connected" : "Disconnected";
+    }
+
+    /**
+     * Update the three summary cards based on the current list.
+     */
+    function updateSummary(items) {
+      const total = items.length;
+      const purchased = items.filter((item) => item.purchased).length;
+      const remaining = total - purchased;
+
+      totalCountEl.textContent = total;
+      purchasedCountEl.textContent = purchased;
+      remainingCountEl.textContent = remaining;
+    }
+
+    /**
+     * Create a trash-can SVG icon element for the delete button.
+     */
+    function createTrashIcon() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("width", "18");
+      svg.setAttribute("height", "18");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+
+      const paths = [
+        "M3 6h18",
+        "M8 6V4h8v2",
+        "M19 6l-1 14H6L5 6",
+        "M10 11v6",
+        "M14 11v6",
+      ];
+
+      paths.forEach((d) => {
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+      });
+
+      return svg;
+    }
+
+    /**
+     * Render the grocery list safely using DOM methods and textContent.
+     */
+    function renderList(items) {
+      updateSummary(items);
+
+      // Clear existing list items
+      groceryListEl.textContent = "";
+
+      if (items.length === 0) {
+        emptyStateEl.style.display = "block";
+        return;
+      }
+
+      emptyStateEl.style.display = "none";
+
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "grocery-item" + (item.purchased ? " purchased" : "");
+
+        // Clickable label containing checkbox + item name + member activity
+        const label = document.createElement("label");
+        label.className = "item-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "item-checkbox";
+        checkbox.checked = Boolean(item.purchased);
+        checkbox.setAttribute("aria-label", `Mark ${item.name} as purchased`);
+        checkbox.addEventListener("change", () => {
+          socket.emit("toggleItem", item.id, (response) => {
+            if (response && !response.ok) {
+              setValidationMessage(response.error || "Could not update item.");
+            }
+          });
+        });
+
+        const details = document.createElement("div");
+        details.className = "item-details";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "item-name";
+        // Always use textContent for user-provided item names to prevent XSS
+        nameSpan.textContent = item.name;
+
+        const metaDiv = document.createElement("div");
+        metaDiv.className = "item-meta";
+
+        const addedBySpan = document.createElement("span");
+        addedBySpan.textContent = `Added by ${item.addedBy || "Unknown"}`;
+        metaDiv.appendChild(addedBySpan);
+
+        if (item.purchased && item.purchasedBy) {
+          const purchasedBySpan = document.createElement("span");
+          purchasedBySpan.className = "purchased-by";
+          purchasedBySpan.textContent = `Purchased by ${item.purchasedBy}`;
+          metaDiv.appendChild(purchasedBySpan);
+        }
+
+        details.appendChild(nameSpan);
+        details.appendChild(metaDiv);
+
+        label.appendChild(checkbox);
+        label.appendChild(details);
+
+        // Delete button with trash icon
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.setAttribute("aria-label", `Delete ${item.name}`);
+        deleteBtn.title = "Delete item";
+        deleteBtn.appendChild(createTrashIcon());
+        deleteBtn.addEventListener("click", () => {
+          socket.emit("deleteItem", item.id, (response) => {
+            if (response && !response.ok) {
+              setValidationMessage(response.error || "Could not delete item.");
+            }
+          });
+        });
+
+        li.appendChild(label);
+        li.appendChild(deleteBtn);
+        groceryListEl.appendChild(li);
+      });
+    }
+
+    // Handle joining the shopping list with a member name
+    joinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const rawName = memberNameInput.value.trim();
+      if (!rawName) {
+        setBannerMessage(joinValidationMessage, "Please enter your name to join.");
+        memberNameInput.focus();
+        return;
+      }
+
+      if (!socket) {
+        setBannerMessage(
+          joinValidationMessage,
+          "Open http://localhost:3000 in your browser (do not open index.html directly as a file)."
+        );
+        return;
+      }
+
+      if (!socket.connected) {
+        setBannerMessage(
+          joinValidationMessage,
+          "Not connected to the server. Make sure 'npm start' is running and refresh the page."
+        );
+        return;
+      }
+
+      setBannerMessage(joinValidationMessage, "");
+
+      let responded = false;
+      const timeoutId = setTimeout(() => {
+        if (!responded) {
+          setBannerMessage(
+            joinValidationMessage,
+            "Server did not respond. Please restart 'npm start' in your terminal and refresh."
+          );
+        }
+      }, 3000);
+
+      socket.emit("join", rawName, (response) => {
+        responded = true;
+        clearTimeout(timeoutId);
+
+        if (!response || !response.ok) {
+          setBannerMessage(
+            joinValidationMessage,
+            (response && response.error) || "Could not join right now."
+          );
+          memberNameInput.focus();
+          return;
+        }
+
+        joinedMemberName = response.name;
+        memberNameText.textContent = response.name;
+        welcomeScreen.classList.add("hidden");
+        appDashboard.classList.remove("hidden");
+        itemInput.focus();
+      });
+    });
+
+    memberNameInput.addEventListener("input", () => {
+      if (joinValidationMessage.classList.contains("visible")) {
+        setBannerMessage(joinValidationMessage, "");
+      }
+    });
+
+    // Handle form submission (works for both "Add Item" button click and Enter key)
+    addItemForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const itemName = itemInput.value.trim();
+      if (!itemName) {
+        setValidationMessage("Please type a grocery item before adding.");
+        itemInput.focus();
+        return;
+      }
+
+      setValidationMessage("");
+
+      socket.emit("addItem", itemName, (response) => {
+        if (response && !response.ok) {
+          setValidationMessage(response.error || "Could not add item.");
+          itemInput.focus();
+          return;
+        }
+
+        // Clear input after successful add
+        itemInput.value = "";
+        itemInput.focus();
+      });
+    });
+
+    // Clear validation error as soon as the user starts typing again
+    itemInput.addEventListener("input", () => {
+      if (validationMessage.classList.contains("visible")) {
+        setValidationMessage("");
+      }
+    });
+
+    // Socket.IO connection lifecycle events
+    if (socket) {
+      socket.on("connect", () => {
+        updateConnectionStatus(true);
+        // Re-register member name if this tab already joined before a reconnect
+        if (joinedMemberName) {
+          socket.emit("join", joinedMemberName);
+        }
+      });
+
+      socket.on("disconnect", () => {
+        updateConnectionStatus(false);
+      });
+
+      // Receive full list updates from the server
+      socket.on("updateList", (items) => {
+        renderList(Array.isArray(items) ? items : []);
+      });
+    }
+  </script>
+</body>
+
+</html>
