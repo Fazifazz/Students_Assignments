@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Classroom Attendance</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">LC</div>
+          <div>
+            <h1>Live Classroom</h1>
+            <p>Attendance portal</p>
+          </div>
+        </div>
+        <nav class="dashboard-nav" aria-label="Dashboard navigation">
+          <button class="nav-button active" id="teacherNav" type="button">Teacher</button>
+          <button class="nav-button" id="studentNav" type="button">Student</button>
+        </nav>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span id="connectionText">Connecting...</span>
+        </div>
+      </header>
+
+      <main>
+        <section id="teacherDashboard" class="dashboard active-dashboard">
+          <div class="dashboard-heading">
+            <div>
+              <p class="eyebrow">Teacher Dashboard</p>
+              <h2>Attendance overview</h2>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card total-card">
+              <span class="stat-icon">👥</span>
+              <div>
+                <p>Total Students</p>
+                <strong id="totalStudents">0</strong>
+              </div>
+            </article>
+            <article class="stat-card present-card">
+              <span class="stat-icon">✓</span>
+              <div>
+                <p>Present</p>
+                <strong id="presentStudents">0</strong>
+              </div>
+            </article>
+            <article class="stat-card absent-card">
+              <span class="stat-icon">−</span>
+              <div>
+                <p>Absent</p>
+                <strong id="absentStudents">0</strong>
+              </div>
+            </article>
+          </div>
+
+          <article class="table-card">
+            <div class="table-header">
+              <div>
+                <h3>Student Attendance</h3>
+                <span id="tableCount">0 students</span>
+              </div>
+              <div class="table-tools">
+                <input id="studentSearch" type="search" placeholder="Search students..." />
+                <button id="resetButton" type="button" class="tool-button reset-button">Reset Attendance</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+              <p id="emptyTableMessage" class="empty-message">No students have joined yet.</p>
+            </div>
+          </article>
+        </section>
+
+        <section id="studentDashboard" class="dashboard">
+          <div class="student-layout">
+            <div class="student-card">
+              <p class="eyebrow">Student Dashboard</p>
+              <h2>Join Live Classroom</h2>
+
+              <form id="joinForm" class="join-form">
+                <label for="studentName">Your name</label>
+                <div class="input-row">
+                  <input
+                    id="studentName"
+                    name="studentName"
+                    type="text"
+                    maxlength="50"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                  />
+                  <button id="joinButton" type="submit" class="primary-button">Join Classroom</button>
+                </div>
+              </form>
+
+              <div id="studentPanel" class="student-panel" hidden>
+                <div class="student-profile">
+                  <div class="profile-avatar" id="profileInitial">S</div>
+                  <div>
+                    <p>Welcome</p>
+                    <h3 id="joinedStudentName"></h3>
+                  </div>
+                </div>
+                <div class="status-row">
+                  <span>Current status</span>
+                  <span id="studentStatus" class="status-badge absent">Absent</span>
+                </div>
+                <button id="checkInButton" type="button" class="check-in-button">Check In</button>
+              </div>
+
+              <p id="studentMessage" class="student-message" role="status"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
