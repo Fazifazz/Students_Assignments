@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="View your orders and follow their delivery progress in real time."
+    />
+    <title>Order Tracker — Customer Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/vendor/axios.min.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/customer" aria-label="Customer dashboard">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>parcel<span class="brand-period">.</span></span>
+      </a>
+      <div class="connection-indicator">
+        <span class="connection-dot" id="connection-dot"></span>
+        <span id="connection-label">Connecting</span>
+      </div>
+      <form class="logout-form" action="/logout" method="post">
+        <input type="hidden" name="role" value="customer" />
+        <button class="button button-secondary" type="submit">Logout</button>
+      </form>
+    </header>
+
+    <main>
+      <section class="view customer-view" aria-labelledby="customer-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER DASHBOARD</p>
+          <h1 id="customer-title">Welcome, <span id="welcome-name">there</span>.</h1>
+          <p class="hero-description">
+            Track your orders and follow every delivery update in real time.
+          </p>
+        </div>
+
+        <section class="orders-section" aria-labelledby="customer-orders-heading">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">LIVE ORDER TRACKING</p>
+              <h2 id="customer-orders-heading">Your orders</h2>
+            </div>
+            <span class="order-count" id="customer-order-count">Loading…</span>
+          </div>
+          <p class="loading-message" id="customer-loading">Loading your orders…</p>
+          <p class="message error-message" id="customer-error" role="alert" hidden>
+            Could not load your orders. Please sign in again.
+          </p>
+          <div
+            class="customer-orders-grid"
+            id="customer-orders-list"
+            aria-live="polite"
+            aria-busy="true"
+          ></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/customer">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>parcel<span class="brand-period">.</span></span>
+      </a>
+      <p>Thoughtful deliveries, tracked in real time.</p>
+      <span class="footer-note">A real-time tracking demo</span>
+    </footer>
+  </body>
+</html>
