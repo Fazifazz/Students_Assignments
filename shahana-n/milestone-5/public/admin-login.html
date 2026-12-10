@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Open the Parcel admin testing dashboard." />
+    <title>Parcel — Admin Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Parcel customer dashboard">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>parcel<span class="brand-period">.</span></span>
+      </a>
+      <a class="nav-link" href="/">Customer Dashboard</a>
+    </header>
+
+    <main>
+      <section class="view login-view" aria-labelledby="login-title">
+        <div class="login-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span> STORE OPERATIONS</p>
+          <h1 id="login-title">Admin <span>sign in.</span></h1>
+          <p class="hero-description">
+            Enter the admin name to open the testing dashboard.
+          </p>
+
+          <form class="login-form" action="/login" method="post">
+            <input type="hidden" name="destination" value="admin" />
+            <div class="field-group">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                value="admin"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <p class="message error-message" id="login-error" role="alert" hidden></p>
+            <button class="button button-primary login-button" type="submit">
+              Login <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p class="login-help">
+            Testing login: enter <strong>admin</strong>. No password is required.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const loginError = new URLSearchParams(window.location.search).get('error');
+      const errorMessage = document.getElementById('login-error');
+
+      if (loginError === 'invalid') {
+        errorMessage.textContent = 'Enter admin to open the admin dashboard.';
+        errorMessage.hidden = false;
+      } else if (loginError === 'unknown-customer') {
+        errorMessage.textContent = 'Enter admin to open the admin dashboard.';
+        errorMessage.hidden = false;
+      } else if (loginError === 'invalid-name') {
+        errorMessage.textContent = 'Enter admin to open the admin dashboard.';
+        errorMessage.hidden = false;
+      } else if (loginError === 'session') {
+        errorMessage.textContent = 'Your admin session ended. Please sign in again.';
+        errorMessage.hidden = false;
+      }
+    </script>
+  </body>
+</html>

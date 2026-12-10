@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage sample order statuses from the real-time admin dashboard."
+    />
+    <title>Parcel — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/vendor/axios.min.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Parcel customer dashboard">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>parcel<span class="brand-period">.</span></span>
+      </a>
+      <div class="connection-indicator">
+        <span class="connection-dot" id="connection-dot"></span>
+        <span id="connection-label">Connecting</span>
+      </div>
+      <form class="logout-form" action="/logout" method="post">
+        <input type="hidden" name="role" value="admin" />
+        <button class="button button-secondary" type="submit">Logout</button>
+      </form>
+    </header>
+
+    <main>
+      <section class="view admin-view" aria-labelledby="admin-title">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> STORE OPERATIONS</p>
+            <h1 id="admin-title">Order <span>dashboard.</span></h1>
+            <p class="hero-description">
+              Update a sample order to send a live status change to the customer dashboard.
+            </p>
+          </div>
+          <div class="demo-notice">
+            <span>✦</span> Authenticated admin session
+          </div>
+        </div>
+
+        <section class="orders-section" aria-labelledby="orders-heading">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h2 id="orders-heading">All orders</h2>
+            </div>
+            <span class="order-count" id="order-count">Loading…</span>
+          </div>
+          <p class="admin-instructions">
+            Choose any valid status; changes sync to the customer dashboard in real time.
+          </p>
+          <p class="message" id="admin-message" role="status" hidden></p>
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Current status</th>
+                  <th scope="col">Update status</th>
+                  <th scope="col"><span class="visually-hidden">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <tr><td class="empty-state" colspan="7">Connecting to the order server…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>parcel<span class="brand-period">.</span></span>
+      </a>
+      <p>Thoughtful deliveries, tracked in real time.</p>
+      <span class="footer-note">A real-time tracking demo</span>
+    </footer>
+  </body>
+</html>
