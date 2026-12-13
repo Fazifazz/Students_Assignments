@@ -1,0 +1,27 @@
+{
+  "name": "notes-rest-api",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Notes REST API built with Node.js, Express and MongoDB (Mongoose)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api",
+    "notes",
+    "crud"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^8.24.12"
+  }
+}
