@@ -1,0 +1,16 @@
+{
+  "name": "milestone-5-live-expense-tracker",
+  "version": "1.0.0",
+  "description": "Session 58 Milestone 5 - Real-Time Shared Expense Tracker with Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
