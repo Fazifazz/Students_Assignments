@@ -1,0 +1,1589 @@
+{
+  "info": {
+    "_postman_id": "58b326eb-7f82-4b65-9db1-3c2b7221472a",
+    "name": "shopnest-backend",
+    "description": "ShopNest backend API - live deployment https://ecommerse-website-n2gm.onrender.com\n\nImport the matching environment file (shopnest-backend.postman_environment.json) or just run this collection: baseUrl, userPassword, adminEmail and adminPassword ship as collection variables. The remaining variables (token, adminToken, productId, orderId, createdProductId, userEmail) are filled in automatically as the requests run, so the folders must be executed in the order they appear.\n\nEvery request carries pm.test assertions, so a collection run produces a pass/fail report per request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46848211"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://ecommerse-website-n2gm.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "userEmail",
+      "value": "postman.user@example.com",
+      "type": "string"
+    },
+    {
+      "key": "userPassword",
+      "value": "Password123",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@example.com",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "Admin@12345",
+      "type": "string"
+    },
+    {
+      "key": "maxPrice",
+      "value": "5000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "createdProductId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 setup and health",
+      "item": [
+        {
+          "name": "API root",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('API root -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('API root returns a welcome message', () => pm.expect(res.json().message).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('health check -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('health reports success', () => pm.expect(res.json().success).to.eql(true));",
+                  "pm.test('health carries a timestamp', () => pm.expect(res.json().timestamp).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Liveness probes for the deployed service."
+    },
+    {
+      "name": "01 authentication",
+      "item": [
+        {
+          "name": "Register user",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "set('userEmail', 'postman.user.' + Date.now() + '@example.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('register -> 201', () => pm.expect(res.code).to.eql(201));",
+                  "pm.test('register returns a JWT', () => pm.expect(res.json().token).to.be.a('string').and.to.have.length.greaterThan(20));",
+                  "pm.test('register never hands out the admin role', () => pm.expect(res.json().data.role).to.eql('user'));",
+                  "pm.test('register echoes the account', () => pm.expect(res.json().data.email).to.eql(pm.variables.get('userEmail')));",
+                  "pm.test('password is never echoed back', () => pm.expect(res.json().data).to.not.have.property('password'));",
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "set('token', res.json().token);",
+                  "set('userId', res.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Tester\",\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('login -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('login returns a JWT', () => pm.expect(res.json().token).to.be.a('string').and.to.have.length.greaterThan(20));",
+                  "pm.test('login reports the account role', () => pm.expect(res.json().data.role).to.be.a('string'));",
+                  "pm.test('password is never echoed back', () => pm.expect(res.json().data).to.not.have.property('password'));",
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "set('token', res.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('admin login -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('admin login returns a JWT', () => pm.expect(res.json().token).to.be.a('string').and.to.have.length.greaterThan(20));",
+                  "pm.test('the account really is an admin', () => pm.expect(res.json().data.role).to.eql('admin'));",
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "set('adminToken', res.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get current user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('getme -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('getme returns the caller', () => pm.expect(res.json().data.email).to.eql(pm.variables.get('userEmail')));",
+                  "pm.test('getme never leaks the password hash', () => pm.expect(res.json().data).to.not.have.property('password'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/getme",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "getme"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register duplicate email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('duplicate email -> 409', () => pm.expect(res.code).to.eql(409));",
+                  "pm.test('duplicate email is reported as a conflict', () => pm.expect(res.json().message).to.eql('Email already exists'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Tester\",\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Registration, login and JWT-protected profile access."
+    },
+    {
+      "name": "02 products",
+      "item": [
+        {
+          "name": "Get all products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('list products -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "const body = res.json();",
+                  "pm.test('products array returned', () => pm.expect(body.products).to.be.an('array'));",
+                  "pm.test('catalogue is not empty', () => pm.expect(body.products.length).to.be.greaterThan(0));",
+                  "pm.test('count matches the array length', () => pm.expect(body.count).to.eql(body.products.length));",
+                  "pm.test('every product carries the required fields', () => {",
+                  "  body.products.forEach(p => {",
+                  "    pm.expect(p._id).to.be.a('string'); pm.expect(p.name).to.be.a('string');",
+                  "    pm.expect(p.price).to.be.a('number'); pm.expect(p.category).to.be.a('string');",
+                  "  });",
+                  "});",
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "const pick = body.products.find(p => (p.stock || 0) >= 5) || body.products[0];",
+                  "set('productId', pick._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter products by category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('category filter -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "const prods = res.json().products;",
+                  "pm.test('category filter is not empty', () => pm.expect(prods.length).to.be.greaterThan(0));",
+                  "pm.test('every product matches the requested category', () => {",
+                  "  prods.forEach(p => pm.expect(p.category).to.eql('electronics'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?category=electronics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter products by maxPrice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('maxPrice filter -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "const prods = res.json().products;",
+                  "const cap = Number(pm.variables.get('maxPrice'));",
+                  "pm.test('maxPrice filter is not empty', () => pm.expect(prods.length).to.be.greaterThan(0));",
+                  "pm.test('no product exceeds maxPrice', () => {",
+                  "  prods.forEach(p => pm.expect(p.price).to.be.at.most(cap));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?maxPrice={{maxPrice}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get product by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('product by id -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('the returned product is the requested one', () => pm.expect(res.json().product._id).to.eql(pm.variables.get('productId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get product with a malformed id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('malformed id -> 400', () => pm.expect(res.code).to.eql(400));",
+                  "pm.test('malformed id is reported as invalid', () => pm.expect(res.json().message).to.eql('Invalid id'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/not-an-object-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "not-an-object-id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create product (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('create product -> 201', () => pm.expect(res.code).to.eql(201));",
+                  "pm.test('created product is echoed back', () => pm.expect(res.json().product.name).to.eql('Postman Test Product'));",
+                  "pm.test('created product carries the posted price', () => pm.expect(res.json().product.price).to.eql(1999));",
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "set('createdProductId', res.json().product._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Test Product\",\n  \"description\": \"Created by the Postman collection run.\",\n  \"price\": 1999,\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/postman-product.png\",\n  \"stock\": 25,\n  \"rating\": 4.5,\n  \"reviewCount\": 10,\n  \"badge\": \"New\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update product (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('update product -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('the price was actually updated', () => pm.expect(res.json().product.price).to.eql(2499));",
+                  "pm.test('the updated product keeps its id', () => pm.expect(res.json().product._id).to.eql(pm.variables.get('createdProductId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 2499,\n  \"description\": \"Price updated by the Postman collection run.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete product (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('delete product -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('delete reports success', () => pm.expect(res.json().success).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get the deleted product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('deleted product is gone -> 404', () => pm.expect(res.code).to.eql(404));",
+                  "pm.test('the 404 body is structured', () => pm.expect(res.json().success).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create product without a token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('missing token -> 401', () => pm.expect(res.code).to.eql(401));",
+                  "pm.test('the 401 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"No Token\",\n  \"description\": \"d\",\n  \"price\": 1,\n  \"category\": \"electronics\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create product as a normal user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('non-admin is forbidden -> 403', () => pm.expect(res.code).to.eql(403));",
+                  "pm.test('the 403 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Not Admin\",\n  \"description\": \"d\",\n  \"price\": 1,\n  \"category\": \"electronics\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update product as a normal user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('non-admin is forbidden -> 403', () => pm.expect(res.code).to.eql(403));",
+                  "pm.test('the 403 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete product as a normal user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('non-admin is forbidden -> 403', () => pm.expect(res.code).to.eql(403));",
+                  "pm.test('the 403 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{createdProductId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Catalogue reads, filters, admin writes and access control."
+    },
+    {
+      "name": "03 orders",
+      "item": [
+        {
+          "name": "Create order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('create order -> 201', () => pm.expect(res.code).to.eql(201));",
+                  "const order = res.json().order;",
+                  "pm.test('order total equals the sum of its items', () => {",
+                  "  const expected = order.items.reduce((sum, i) => sum + i.price * i.quantity, 0);",
+                  "  pm.expect(order.totalAmount).to.eql(expected);",
+                  "});",
+                  "pm.test('a new order starts as pending', () => pm.expect(order.status).to.eql('pending'));",
+                  "pm.test('the owning user is populated', () => pm.expect(order.userId.email).to.eql(pm.variables.get('userEmail')));",
+                  "pm.test('every order item keeps name, quantity and price', () => {",
+                  "  order.items.forEach(i => {",
+                  "    pm.expect(i.name).to.be.a('string'); pm.expect(i.quantity).to.be.a('number');",
+                  "    pm.expect(i.price).to.be.a('number');",
+                  "  });",
+                  "});",
+                  "const set = (k, v) => { pm.collectionVariables.set(k, v); try { pm.environment.set(k, v); } catch (e) {} };",
+                  "set('orderId', order._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"name\": \"Ordered product\",\n      \"quantity\": 1,\n      \"price\": 1,\n      \"productId\": \"{{productId}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my orders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('my orders -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "const orders = res.json().orders;",
+                  "pm.test('orders array returned', () => pm.expect(orders).to.be.an('array'));",
+                  "pm.test('at least one order is listed', () => pm.expect(orders.length).to.be.greaterThan(0));",
+                  "pm.test('the owning user is populated on every order', () => {",
+                  "  orders.forEach(o => pm.expect(o.userId.email).to.be.a('string'));",
+                  "});",
+                  "pm.test('every order carries a valid status', () => {",
+                  "  orders.forEach(o => pm.expect(['pending','shipped','delivered']).to.include(o.status));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/my",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all orders (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('all orders -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "const orders = res.json().orders;",
+                  "pm.test('orders array returned', () => pm.expect(orders).to.be.an('array'));",
+                  "pm.test('the catalogue of orders is not empty', () => pm.expect(orders.length).to.be.greaterThan(0));",
+                  "pm.test('every order carries a total and a status', () => {",
+                  "  orders.forEach(o => { pm.expect(o.totalAmount).to.be.a('number');",
+                  "    pm.expect(['pending','shipped','delivered']).to.include(o.status); });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update order status to shipped (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('order status updated -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('the status is now shipped', () => pm.expect(res.json().order.status).to.eql('shipped'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update order status to delivered (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('order status updated -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "pm.test('the status is now delivered', () => pm.expect(res.json().order.status).to.eql('delivered'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update order status to an unknown value (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('an unknown status -> 400', () => pm.expect(res.code).to.eql(400));",
+                  "pm.test('the allowed statuses are listed', () => pm.expect(res.json().message).to.contain('pending, shipped, delivered'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"teleported\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update order status as a normal user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('non-admin is forbidden -> 403', () => pm.expect(res.code).to.eql(403));",
+                  "pm.test('the 403 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create order without a token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('missing token -> 401', () => pm.expect(res.code).to.eql(401));",
+                  "pm.test('the 401 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"name\": \"X\",\n      \"quantity\": 1,\n      \"price\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Order placement, listing and admin status updates."
+    },
+    {
+      "name": "04 contact",
+      "item": [
+        {
+          "name": "Submit contact message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('submit contact message -> 201', () => pm.expect(res.code).to.eql(201));",
+                  "pm.test('the message was stored', () => pm.expect(res.json().data.id).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Tester\",\n  \"email\": \"postman@example.com\",\n  \"subject\": \"Postman check\",\n  \"message\": \"This message was sent by the Postman collection run.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contact"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all contact messages (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('list contact messages -> 200', () => pm.expect(res.code).to.eql(200));",
+                  "const msgs = res.json().messages;",
+                  "pm.test('messages array returned', () => pm.expect(msgs).to.be.an('array'));",
+                  "pm.test('the inbox is not empty', () => pm.expect(msgs.length).to.be.greaterThan(0));",
+                  "pm.test('every message keeps name, email and body', () => {",
+                  "  msgs.forEach(m => { pm.expect(m.name).to.be.a('string'); pm.expect(m.email).to.be.a('string');",
+                  "    pm.expect(m.message).to.be.a('string'); });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contact"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get contact messages as a normal user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('non-admin is forbidden -> 403', () => pm.expect(res.code).to.eql(403));",
+                  "pm.test('the 403 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contact"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Contact form endpoint and the admin inbox."
+    },
+    {
+      "name": "05 error handling",
+      "item": [
+        {
+          "name": "Unknown route",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('unknown route -> 404', () => pm.expect(res.code).to.eql(404));",
+                  "pm.test('the 404 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.contain('Route not found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/not-a-real-route",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "not-a-real-route"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send a malformed JSON body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response;",
+                  "pm.test('malformed JSON -> 400', () => pm.expect(res.code).to.eql(400));",
+                  "pm.test('the 400 body is structured', () => {",
+                  "  pm.expect(res.json().success).to.eql(false);",
+                  "  pm.expect(res.json().message).to.eql('Malformed JSON payload');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ this is not json",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Global error handler behaviour."
+    }
+  ]
+}
