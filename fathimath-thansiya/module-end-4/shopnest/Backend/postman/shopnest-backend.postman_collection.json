@@ -2,14 +2,14 @@
   "info": {
     "_postman_id": "58b326eb-7f82-4b65-9db1-3c2b7221472a",
     "name": "shopnest-backend",
-    "description": "ShopNest backend API - live deployment https://ecommerse-website-n2gm.onrender.com\n\nImport the matching environment file (shopnest-backend.postman_environment.json) or just run this collection: baseUrl, userPassword, adminEmail and adminPassword ship as collection variables. The remaining variables (token, adminToken, productId, orderId, createdProductId, userEmail) are filled in automatically as the requests run, so the folders must be executed in the order they appear.\n\nEvery request carries pm.test assertions, so a collection run produces a pass/fail report per request.",
+    "description": "ShopNest backend API - live deployment https://shopnest-backend-0ecw.onrender.com\n\nImport the matching environment file (shopnest-backend.postman_environment.json) or just run this collection: baseUrl, userPassword, adminEmail and adminPassword ship as collection variables. The remaining variables (token, adminToken, productId, orderId, createdProductId, userEmail) are filled in automatically as the requests run, so the folders must be executed in the order they appear.\n\nEvery request carries pm.test assertions, so a collection run produces a pass/fail report per request.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "46848211"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://ecommerse-website-n2gm.onrender.com",
+      "value": "https://shopnest-backend-0ecw.onrender.com",
       "type": "string"
     },
     {
@@ -92,12 +92,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                ""
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": [""]
             }
           },
           "response": []
@@ -123,13 +119,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/health",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "health"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
             }
           },
           "response": []
@@ -185,14 +176,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "register"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
             }
           },
           "response": []
@@ -230,14 +215,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "login"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
             }
           },
           "response": []
@@ -274,14 +253,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "login"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
             }
           },
           "response": []
@@ -317,14 +290,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/getme",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "getme"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "getme"]
             }
           },
           "response": []
@@ -358,14 +325,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "register"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
             }
           },
           "response": []
@@ -408,13 +369,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/products",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -443,13 +399,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/products?category=electronics",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -479,13 +430,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/products?maxPrice={{maxPrice}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -513,14 +459,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products/{{productId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "{{productId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{productId}}"]
             }
           },
           "response": []
@@ -545,14 +485,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/products/not-an-object-id",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "not-an-object-id"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "not-an-object-id"]
             }
           },
           "response": []
@@ -599,13 +533,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -650,14 +579,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "{{createdProductId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{createdProductId}}"]
             }
           },
           "response": []
@@ -692,14 +615,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "{{createdProductId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{createdProductId}}"]
             }
           },
           "response": []
@@ -724,14 +641,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "{{createdProductId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{createdProductId}}"]
             }
           },
           "response": []
@@ -771,13 +682,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -824,13 +730,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
             }
           },
           "response": []
@@ -877,14 +778,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "{{createdProductId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{createdProductId}}"]
             }
           },
           "response": []
@@ -922,14 +817,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/products/{{createdProductId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "products",
-                "{{createdProductId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{createdProductId}}"]
             }
           },
           "response": []
@@ -993,13 +882,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
             }
           },
           "response": []
@@ -1042,14 +926,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders/my",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "my"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "my"]
             }
           },
           "response": []
@@ -1090,13 +968,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
             }
           },
           "response": []
@@ -1140,15 +1013,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "status"]
             }
           },
           "response": []
@@ -1192,15 +1058,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "status"]
             }
           },
           "response": []
@@ -1244,15 +1103,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "status"]
             }
           },
           "response": []
@@ -1299,15 +1151,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "status"]
             }
           },
           "response": []
@@ -1347,13 +1192,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/orders",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
             }
           },
           "response": []
@@ -1396,13 +1236,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/contact",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "contact"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contact"]
             }
           },
           "response": []
@@ -1443,13 +1278,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/contact",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "contact"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contact"]
             }
           },
           "response": []
@@ -1487,13 +1317,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/contact",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "contact"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contact"]
             }
           },
           "response": []
@@ -1527,13 +1352,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/not-a-real-route",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "not-a-real-route"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "not-a-real-route"]
             }
           },
           "response": []
@@ -1570,14 +1390,8 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "login"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
             }
           },
           "response": []
