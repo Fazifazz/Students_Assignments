@@ -1,0 +1,14 @@
+{
+  "name": "miniproject-user-role-api",
+  "version": "1.0.0",
+  "description": "Express API demonstrating Option A: generating, reviewing, validating, and testing PATCH /api/users/:id/role",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback so React Router routes work on refresh / direct links.
+# Netlify serves real files (e.g. /assets/*) first because
+# this rule is not forced, so built assets are served normally. API calls go
+# straight to the backend URL in VITE_API_BASE_URL.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
