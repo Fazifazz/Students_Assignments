@@ -1,4 +1,5 @@
 const Order = require('../models/Order');
+const Product = require('../models/Product');
 
 const ALLOWED_STATUSES = ['pending', 'shipped', 'delivered'];
 
@@ -16,14 +17,45 @@ const createOrder = async (req, res, next) => {
       });
     }
 
-    // Calculate totalAmount on the server so clients can't tamper with totals
-    const totalAmount = items.reduce((sum, item) => {
-      return sum + Number(item.price) * Number(item.quantity);
-    }, 0);
+    // Look up each product in MongoDB so totals always use authoritative DB prices
+    const verifiedItems = [];
+    let totalAmount = 0;
+
+    for (const item of items) {
+      const quantity = Number(item.quantity);
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        return res.status(400).json({
+          success: false,
+          message: 'Each order item must have an integer quantity of at least 1',
+        });
+      }
+
+      let product = null;
+      if (item.productId) {
+        product = await Product.findById(item.productId);
+      } else if (item.name) {
+        product = await Product.findOne({ name: item.name });
+      }
+
+      if (!product) {
+        return res.status(404).json({
+          success: false,
+          message: `Product not found: ${item.productId || item.name || 'unknown'}`,
+        });
+      }
+
+      verifiedItems.push({
+        productId: product._id,
+        name: product.name,
+        quantity,
+        price: product.price,
+      });
+      totalAmount += product.price * quantity;
+    }
 
     const order = await Order.create({
       userId: req.user._id,
-      items,
+      items: verifiedItems,
       totalAmount,
       status: 'pending',
     });
