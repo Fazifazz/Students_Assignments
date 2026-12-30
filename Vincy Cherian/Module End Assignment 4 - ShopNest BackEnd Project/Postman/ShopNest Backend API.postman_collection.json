@@ -1,0 +1,2177 @@
+{
+  "info": {
+    "_postman_id": "c6b0f4f3-0b97-43e1-9854-e69589e8d797",
+    "name": "ShopNest Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22924679"
+  },
+  "item": [
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "GET All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "GET All Products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin",
+                  "type": "text"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "2807",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"af7-Ad9XnmD0GN994g1BimimOOk1D68\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 06:35:09 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"count\": 15,\n    \"products\": [\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce36\",\n            \"title\": \"Classic Fit Cotton T-Shirt\",\n            \"category\": \"men_clothing\",\n            \"price\": 599,\n            \"rating\": 4.2,\n            \"image\": \"https://placehold.co/400x500?text=Mens+Tshirt\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce37\",\n            \"title\": \"Slim Fit Denim Jeans\",\n            \"category\": \"men_clothing\",\n            \"price\": 1499,\n            \"rating\": 4.5,\n            \"image\": \"https://placehold.co/400x500?text=Denim+Jeans\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce38\",\n            \"title\": \"Casual Checked Shirt\",\n            \"category\": \"men_clothing\",\n            \"price\": 999,\n            \"rating\": 4,\n            \"image\": \"https://placehold.co/400x500?text=Checked+Shirt\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce39\",\n            \"title\": \"Floral Print Summer Dress\",\n            \"category\": \"women_clothing\",\n            \"price\": 1299,\n            \"rating\": 4.6,\n            \"image\": \"https://placehold.co/400x500?text=Summer+Dress\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce3a\",\n            \"title\": \"Women High Waist Jeans\",\n            \"category\": \"women_clothing\",\n            \"price\": 1199,\n            \"rating\": 4.3,\n            \"image\": \"https://placehold.co/400x500?text=Women+Jeans\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce3b\",\n            \"title\": \"Cotton Kurti with Dupatta\",\n            \"category\": \"women_clothing\",\n            \"price\": 899,\n            \"rating\": 4.4,\n            \"image\": \"https://placehold.co/400x500?text=Cotton+Kurti\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce3c\",\n            \"title\": \"Atomic Habits\",\n            \"category\": \"books\",\n            \"price\": 499,\n            \"rating\": 4.8,\n            \"image\": \"https://placehold.co/400x500?text=Atomic+Habits\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce3d\",\n            \"title\": \"The Psychology of Money\",\n            \"category\": \"books\",\n            \"price\": 399,\n            \"rating\": 4.7,\n            \"image\": \"https://placehold.co/400x500?text=Psychology+of+Money\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce3e\",\n            \"title\": \"Gold Plated Traditional Necklace\",\n            \"category\": \"jewellery\",\n            \"price\": 1499,\n            \"rating\": 4.5,\n            \"image\": \"https://placehold.co/400x500?text=Gold+Necklace\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce3f\",\n            \"title\": \"American Diamond Earrings\",\n            \"category\": \"jewellery\",\n            \"price\": 799,\n            \"rating\": 4.3,\n            \"image\": \"https://placehold.co/400x500?text=AD+Earrings\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce40\",\n            \"title\": \"Wireless Bluetooth Headphones\",\n            \"category\": \"electronics\",\n            \"price\": 1999,\n            \"rating\": 4.4,\n            \"image\": \"https://placehold.co/400x500?text=Headphones\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce41\",\n            \"title\": \"Smart Fitness Watch\",\n            \"category\": \"electronics\",\n            \"price\": 2499,\n            \"rating\": 4.2,\n            \"image\": \"https://placehold.co/400x500?text=Smart+Watch\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce42\",\n            \"title\": \"Portable Bluetooth Speaker\",\n            \"category\": \"electronics\",\n            \"price\": 1299,\n            \"rating\": 4.1,\n            \"image\": \"https://placehold.co/400x500?text=Bluetooth+Speaker\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce43\",\n            \"title\": \"Men Running Shoes\",\n            \"category\": \"footwear\",\n            \"price\": 1799,\n            \"rating\": 4.5,\n            \"image\": \"https://placehold.co/400x500?text=Running+Shoes\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b211c853bbb24db04f1ce44\",\n            \"title\": \"Women Casual Sneakers\",\n            \"category\": \"footwear\",\n            \"price\": 1599,\n            \"rating\": 4.3,\n            \"image\": \"https://placehold.co/400x500?text=Casual+Sneakers\",\n            \"__v\": 0\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Products by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products?category=books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "books"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products?category=books",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "books"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "393"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"189-geW74rSC6uJK1jV6g5qNIY8extw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:33:13 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 2,\n  \"products\": [\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3c\",\n      \"title\": \"Atomic Habits\",\n      \"category\": \"books\",\n      \"price\": 499,\n      \"rating\": 4.8,\n      \"image\": \"https://placehold.co/400x500?text=Atomic+Habits\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3d\",\n      \"title\": \"The Psychology of Money\",\n      \"category\": \"books\",\n      \"price\": 399,\n      \"rating\": 4.7,\n      \"image\": \"https://placehold.co/400x500?text=Psychology+of+Money\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Products by Maximum Price",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products?maxPrice=799",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "maxPrice",
+                  "value": "799"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products?maxPrice=799",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "maxPrice",
+                      "value": "799"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "763"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2fb-E+HzLkXiMi0vK7hQlm3v2qQRemQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:45:34 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 4,\n  \"products\": [\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce36\",\n      \"title\": \"Classic Fit Cotton T-Shirt\",\n      \"category\": \"men_clothing\",\n      \"price\": 599,\n      \"rating\": 4.2,\n      \"image\": \"https://placehold.co/400x500?text=Mens+Tshirt\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3c\",\n      \"title\": \"Atomic Habits\",\n      \"category\": \"books\",\n      \"price\": 499,\n      \"rating\": 4.8,\n      \"image\": \"https://placehold.co/400x500?text=Atomic+Habits\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3d\",\n      \"title\": \"The Psychology of Money\",\n      \"category\": \"books\",\n      \"price\": 399,\n      \"rating\": 4.7,\n      \"image\": \"https://placehold.co/400x500?text=Psychology+of+Money\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3f\",\n      \"title\": \"American Diamond Earrings\",\n      \"category\": \"jewellery\",\n      \"price\": 799,\n      \"rating\": 4.3,\n      \"image\": \"https://placehold.co/400x500?text=AD+Earrings\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Products by Category and Maximum Price",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products?category=books&maxPrice=799",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "books"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "799"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products?category=books&maxPrice=799",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "books"
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": "799"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "393"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"189-geW74rSC6uJK1jV6g5qNIY8extw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:46:04 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 2,\n  \"products\": [\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3c\",\n      \"title\": \"Atomic Habits\",\n      \"category\": \"books\",\n      \"price\": 499,\n      \"rating\": 4.8,\n      \"image\": \"https://placehold.co/400x500?text=Atomic+Habits\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b211c853bbb24db04f1ce3d\",\n      \"title\": \"The Psychology of Money\",\n      \"category\": \"books\",\n      \"price\": 399,\n      \"rating\": 4.7,\n      \"image\": \"https://placehold.co/400x500?text=Psychology+of+Money\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST - Create Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\" : \"On the right path\", \r\n    \"category\" : \"books\", \r\n    \"price\" : 2999, \r\n    \"rating\" : 4.5, \r\n    \"image\" : \"https://placehold.co/400x500?text=Atomic+Habits\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "403 - Create Product by a non admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\" : \"On the right path\", \r\n    \"category\" : \"books\", \r\n    \"price\" : 2999, \r\n    \"rating\" : 4.5, \r\n    \"image\" : \"https://placehold.co/400x500?text=Atomic+Habits\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37-weQWGKdCM2dTaByJJRBtktZ4F+Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:51:50 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Access denied, admin only\"\n}"
+            },
+            {
+              "name": "201 - Create Product by admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\" : \"On the right path\", \r\n    \"category\" : \"books\", \r\n    \"price\" : 2999, \r\n    \"rating\" : 4.5, \r\n    \"image\" : \"https://placehold.co/400x500?text=Atomic+Habits\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "240"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"f0-ZVpa9f1jLWydTDlYfySVugSmPmQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:55:01 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"New product added successfully\",\n  \"data\": {\n    \"title\": \"On the right path\",\n    \"category\": \"books\",\n    \"price\": 2999,\n    \"rating\": 4.5,\n    \"image\": \"https://placehold.co/400x500?text=Atomic+Habits\",\n    \"_id\": \"6b30e075f855035d2baf53cd\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "400 - Missing Product info",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\" : \"On the right path\", \r\n    \"category\" : \"books\", \r\n    \"price\" : 2999, \r\n    \"rating\" : 4.5\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "87"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"57-FAVqz9PrjTXJymnSof7i+/SY94g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:56:44 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Title, category, price, rating and image url are required\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update product details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \r\n    \"price\" : 5999, \r\n    \"rating\" : 3.9\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/6b30e075f855035d2baf53cd",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "6b30e075f855035d2baf53cd"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - success",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \r\n    \"price\" : 5999, \r\n    \"rating\" : 3.9\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/6b30e075f855035d2baf53cd",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "6b30e075f855035d2baf53cd"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "238"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"ee-Hflh93jq3Da24QlE/iqtSmdSuMU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 10:01:39 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product updated successfully\",\n  \"data\": {\n    \"_id\": \"6b30e075f855035d2baf53cd\",\n    \"title\": \"On the right path\",\n    \"category\": \"books\",\n    \"price\": 5999,\n    \"rating\": 3.9,\n    \"image\": \"https://placehold.co/400x500?text=Atomic+Habits\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "400 - Invalid Product Id",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \r\n    \"price\" : 5999, \r\n    \"rating\" : 3.9\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/6b30e075f855035d2baf53cd23",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "6b30e075f855035d2baf53cd23"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28-yhkhCoZdATcxPgmIfjwgFJ9eI1Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 10:03:37 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid id\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/6b211c853bbb24db04f1ce44",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "6b211c853bbb24db04f1ce44"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - success",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/6b211c853bbb24db04f1ce44",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "6b211c853bbb24db04f1ce44"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "239"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"ef-PbcU0tZHAX3muZC4Lttcw6OrWKc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 10:06:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Deleted successfully\",\n  \"data\": {\n    \"_id\": \"6b211c853bbb24db04f1ce44\",\n    \"title\": \"Women Casual Sneakers\",\n    \"category\": \"footwear\",\n    \"price\": 1599,\n    \"rating\": 4.3,\n    \"image\": \"https://placehold.co/400x500?text=Casual+Sneakers\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "400 - Invalid Product ID",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/6b211c853bbb24db04f1ce4489",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "6b211c853bbb24db04f1ce4489"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28-yhkhCoZdATcxPgmIfjwgFJ9eI1Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 10:07:32 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid id\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST - SignUp user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"name\" : \"NewUser\", \r\n    \"email\" : \"myEmail@gmail.com\", \r\n    \"password\" : \"MyPassword\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/signup",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 User Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"name\" : \"NewUser123\", \r\n    \"email\" : \"myEmail123@gmail.com\", \r\n    \"password\" : \"MyPassword123\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/signup",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "163"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a3-MKeiKOI7LwcVVnAKpwbs78TnBbc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:15:09 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Account created successfully\",\n  \"data\": {\n    \"id\": \"6b30d71d5c20a2edb0137fc6\",\n    \"name\": \"NewUser123\",\n    \"email\": \"myemail123@gmail.com\",\n    \"role\": \"user\"\n  }\n}"
+            },
+            {
+              "name": "400 - Signup - missing info",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"name\" : \"NewUser123\", \r\n    \"email\" : \"myEmail123@gmail.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/signup",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "67"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"43-N7Ud4Sdx0YvnX+lGhjlRdWuF1Q0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:18:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Name, Email and password are required\"\n}"
+            },
+            {
+              "name": "400 - SignUp - existing user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"name\" : \"vincy\", \r\n    \"email\" : \"vincy@gmail.com\", \r\n    \"password\" : \"MyPassword\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/signup",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "signup"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "54"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"36-EAvnEptumId5e9Qhf9lo558Zs8E\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:21:22 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Email already registered\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST - User Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\" : \"myemail@gmail.com\", \r\n    \"password\" : \"MyPassword\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200- Login success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"myEmail@gmail.com\", \r\n    \"password\" : \"MyPassword\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "317"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"13d-xoufkiIyTqVjQRH54iBKMNjwQ04\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:22:44 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMzBiNmI1YmRiMDQ5ZWM1ZTI4ODliMyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MzYzMzY0LCJleHAiOjE3OTg5NjgxNjR9.tZ9oSrmFkAyZqakXD8TPj-B0KNpEog-VtI1iPpJUiZE\",\n  \"data\": {\n    \"id\": \"6b30b6b5bdb049ec5e2889b3\",\n    \"name\": \"NewUser\",\n    \"role\": \"user\"\n  }\n}"
+            },
+            {
+              "name": "400 - Missing info in Login request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"myEmail@gmail.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3d-8+lTNOzxQElOcJ4PpnvsZEVm/N8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:23:31 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Email and password are required\"\n}"
+            },
+            {
+              "name": "401 - Invalid user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"myEmail4521@gmail.com\", \r\n    \"password\" : \"MyPassword\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37-5uDpJTljPBecOPs/j7OXFdPRcmQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:25:11 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid email or password\"\n}"
+            },
+            {
+              "name": "401 - wrong email or password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\" : \"myEmail@gmail.com\", \r\n    \"password\" : \"MyPassword8963\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37-5uDpJTljPBecOPs/j7OXFdPRcmQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 09:27:48 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid email or password\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "item": [
+        {
+          "name": "Create order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\" : [\r\n                {\"name\": \"On the right way\" ,\r\n                \"quantity\": \"2\" ,\r\n                \"price\": \"5999\"\r\n                }\r\n             ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 - Order created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"items\" : [\r\n                {\"name\": \"On the right way\" ,\r\n                \"quantity\": \"2\" ,\r\n                \"price\": \"5999\"\r\n                }\r\n             ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "326"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"146-R7W3LZEm2NvrIZFm0sFz9GoFa8Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 10:52:12 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"New order created successfully\",\n  \"data\": {\n    \"userId\": \"6b30b6b5bdb049ec5e2889b3\",\n    \"items\": [\n      {\n        \"name\": \"On the right way\",\n        \"quantity\": 2,\n        \"price\": 5999\n      }\n    ],\n    \"totalAmount\": 11998,\n    \"status\": \"pending\",\n    \"_id\": \"6b30eddc8d70a195f06c923c\",\n    \"createdAt\": \"2026-12-27T10:52:12.103Z\",\n    \"updatedAt\": \"2026-12-27T10:52:12.103Z\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "400 - Missing order details",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"items\" : [\r\n                {\"name\": \"On the right way\" ,\r\n                \"quantity\": \"2\" \r\n                }\r\n             ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "66"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"42-uHu+iMyFbCwL2IZvr7GKWjUC+FE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 10:57:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"All order Items details are required\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "View User Orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\" : \"On the right path\", \r\n    \"category\" : \"books\", \r\n    \"price\" : 2999, \r\n    \"rating\" : 4.5, \r\n    \"image\" : \"https://placehold.co/400x500?text=Atomic+Habits\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "my"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 -  Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/my",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "my"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "297"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"129-M1JFeqAc365eMOgG8bEffl7BJo0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 11:02:50 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 1,\n  \"orders\": [\n    {\n      \"_id\": \"6b30eddc8d70a195f06c923c\",\n      \"userId\": \"6b30b6b5bdb049ec5e2889b3\",\n      \"items\": [\n        {\n          \"name\": \"On the right way\",\n          \"quantity\": 2,\n          \"price\": 5999\n        }\n      ],\n      \"totalAmount\": 11998,\n      \"status\": \"pending\",\n      \"createdAt\": \"2026-12-27T10:52:12.103Z\",\n      \"updatedAt\": \"2026-12-27T10:52:12.103Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Order status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\" : \"shipped\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/6b30eddc8d70a195f06c923c/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "6b30eddc8d70a195f06c923c",
+                "status"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "403 - updation by User role",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\" : \"shipped\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/6b30eddc8d70a195f06c923c/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "6b30eddc8d70a195f06c923c",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3d-Yn1TbxVZH2R5Xj/ZT+3T8WlaV8c\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 11:14:40 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Role \\\"user\\\" is not authorised\"\n}"
+            },
+            {
+              "name": "200 - Success by admin role",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\" : \"shipped\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/6b30eddc8d70a195f06c923c/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "6b30eddc8d70a195f06c923c",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "322"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"142-EujPw/8G1IUPR80pW9vKvJnCgmg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 11:19:44 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Order updated successfully\",\n  \"data\": {\n    \"_id\": \"6b30eddc8d70a195f06c923c\",\n    \"userId\": \"6b30b6b5bdb049ec5e2889b3\",\n    \"items\": [\n      {\n        \"name\": \"On the right way\",\n        \"quantity\": 2,\n        \"price\": 5999\n      }\n    ],\n    \"totalAmount\": 11998,\n    \"status\": \"shipped\",\n    \"createdAt\": \"2026-12-27T10:52:12.103Z\",\n    \"updatedAt\": \"2026-12-27T11:19:44.316Z\",\n    \"__v\": 0\n  }\n}"
+            },
+            {
+              "name": "400 - Invalid Order Id",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\" : \"shipped\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/6b30eddc8d70a195f06c923c00/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "6b30eddc8d70a195f06c923c00",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "40"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"28-yhkhCoZdATcxPgmIfjwgFJ9eI1Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 11:21:02 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid id\"\n}"
+            },
+            {
+              "name": "400 - Missing status info",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/6b30eddc8d70a195f06c923c/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "6b30eddc8d70a195f06c923c",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Access-Control-Allow-Credentials",
+                  "value": "true"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "58"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3a-UW8OD0m3lgQMcsDF7RLowplNFXQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 27 Dec 2026 11:23:53 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Status of the order required\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
